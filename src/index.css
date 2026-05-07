@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --walkie-green: #00FF00;
+}
+
+body {
+  background-color: #0f0f1a;
+  color: #e0e0e0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.walkie-glow {
+  box-shadow: 0 0 5px var(--walkie-green), 0 0 10px var(--walkie-green);
+}
+
+.transmitting {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--walkie-green), 0 0 10px var(--walkie-green), 0 0 15px var(--walkie-green);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--walkie-green), 0 0 20px var(--walkie-green), 0 0 30px var(--walkie-green);
+  }
+}
+
+.ptt-button {
+  transition: all 0.1s ease;
+}
+
+.ptt-button:active:not(.disabled),
+.ptt-button.pressing {
+  transform: scale(0.95);
+}
